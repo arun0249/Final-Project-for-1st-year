@@ -1,12 +1,420 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <script src="main.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TasteLondon - Asian kitchen in London. Search our menu and book a table.">
+  <title>TasteLondon | Asian Kitchen</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <a class="logo" href="#home">TASTE<br>LONDON<small>ASIAN KITCHEN</small></a>
+    <button id="menu-button" aria-expanded="false" aria-controls="main-nav">MENU <span></span></button>
+  </div>
+
+  <!-- Full screen navigation (hidden until MENU is clicked) -->
+  <nav id="main-nav" class="main-nav" aria-label="Main" hidden>
+    <button id="close-button">CLOSE &#10005;</button>
+    <a href="#menu">Our menu</a>
+    <a href="#book">Book a table</a>
+    <a href="#visit">Find us</a>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="home">
+    <svg class="hero-pan" viewBox="0 0 600 600" aria-hidden="true">
+      <circle cx="300" cy="300" r="290" fill="#101c18" stroke="#2b3b35" stroke-width="10"/>
+      <circle cx="300" cy="300" r="250" fill="#0c1512"/>
+      <rect x="-6" y="270" width="60" height="60" rx="14" fill="#1c2824"/>
+      <rect x="546" y="270" width="60" height="60" rx="14" fill="#1c2824"/>
+      <path d="M165 280h270c0 90-60 140-135 140S165 370 165 280z" fill="#e9e2d2"/>
+      <path d="M165 280h270c0 14-2 26-5 38H170c-3-12-5-24-5-38z" fill="#c8372d" opacity=".85"/>
+      <ellipse cx="300" cy="280" rx="135" ry="34" fill="#e8b45c"/>
+      <ellipse cx="262" cy="274" rx="26" ry="20" fill="#fff"/>
+      <circle cx="262" cy="274" r="10" fill="#f0a030"/>
+      <ellipse cx="350" cy="280" rx="34" ry="16" fill="#c98a6a"/>
+    </svg>
+
+    <h1>Asian kitchen <strong>TasteLondon</strong></h1>
+    <p class="hero-text"><strong>Our kitchen cooks the dishes we grew up eating.</strong> From Sichuan to Seoul and Saigon, every plate is made to order with fresh ingredients and honest prices.</p>
+
+    <div class="opening-hours">
+      <p>MONDAY - THURSDAY <strong>12.00 - 22.30</strong></p>
+      <p>FRIDAY - SUNDAY <strong>12.00 - 23.30</strong></p>
+    </div>
+
+    <div class="hero-buttons">
+      <a class="button" href="#book">Book your table</a>
+      <a class="text-link" href="#menu">Explore our menu &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Menu -->
+  <section class="menu-section" id="menu">
+    <div class="menu-inner">
+      <h2>Our Top Menu</h2>
+      <p class="menu-intro">Search every dish and price by name, cuisine or ingredient.</p>
+
+      <div class="search-box">
+        <input id="search" type="search" placeholder="Try ramen, curry, vegan, Thai..." aria-label="Search the menu" autocomplete="off">
+        <button id="clear-button" type="button">Clear</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-button cuisine-button" data-cuisine="All" aria-pressed="true">All</button>
+        <button class="filter-button cuisine-button" data-cuisine="Chinese" aria-pressed="false">Chinese</button>
+        <button class="filter-button cuisine-button" data-cuisine="Japanese" aria-pressed="false">Japanese</button>
+        <button class="filter-button cuisine-button" data-cuisine="Thai" aria-pressed="false">Thai</button>
+        <button class="filter-button cuisine-button" data-cuisine="Indian" aria-pressed="false">Indian</button>
+        <button class="filter-button cuisine-button" data-cuisine="Korean" aria-pressed="false">Korean</button>
+        <button class="filter-button cuisine-button" data-cuisine="Vietnamese" aria-pressed="false">Vietnamese</button>
+        <button class="filter-button cuisine-button" data-cuisine="Drinks" aria-pressed="false">Drinks</button>
+        <button class="filter-button" id="veg-button" aria-pressed="false">Vegetarian only</button>
+        <label for="sort">Sort</label>
+        <select id="sort">
+          <option value="menu">Menu order</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="name">Name A-Z</option>
+        </select>
+      </div>
+
+      <p id="result-count" aria-live="polite"></p>
+
+      <!-- All dishes. Each one has a slot for its photo. -->
+      <div class="dish-grid" id="dish-grid">
+
+      <article class="dish" data-cuisine="Chinese" data-name="dim sum basket (6)" data-price="7.5" data-veg="no" data-text="chinese dim sum basket (6) prawn har gow and pork siu mai, steamed">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/dim-sum-basket.jpg -->
+          <img src="images/dim-sum-basket.jpeg" alt="Dim Sum Basket (6)" onerror="this.style.display='none'">
+        </div>
+        <h4>Dim Sum Basket (6)</h4>
+        <p>Prawn har gow and pork siu mai, steamed</p>
+        <span class="cuisine">Chinese</span>
+        <div class="price">£7.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Chinese" data-name="kung pao chicken" data-price="12.9" data-veg="no" data-text="chinese kung pao chicken wok-fried chicken, peanuts, dried chilli">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/kung-pao-chicken.jpg -->
+          <img src="images/kung-pao-chicken.jpeg" alt="Kung Pao Chicken" onerror="this.style.display='none'">
+        </div>
+        <h4>Kung Pao Chicken</h4>
+        <p>Wok-fried chicken, peanuts, dried chilli</p>
+        <span class="cuisine">Chinese</span>
+        <div class="price">£12.90</div>
+      </article>
+
+      <article class="dish" data-cuisine="Chinese" data-name="mapo tofu" data-price="11.5" data-veg="yes" data-text="chinese mapo tofu silken tofu in sichuan chilli bean sauce vegetarian vegan">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/mapo-tofu.jpg -->
+          <img src="images/mapo-tofu.jpeg" alt="Mapo Tofu" onerror="this.style.display='none'">
+        </div>
+        <h4>Mapo Tofu<span class="veg-tag">V</span></h4>
+        <p>Silken tofu in Sichuan chilli bean sauce</p>
+        <span class="cuisine">Chinese</span>
+        <div class="price">£11.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Chinese" data-name="crispy duck pancakes" data-price="18.5" data-veg="no" data-text="chinese crispy duck pancakes half duck, pancakes, hoisin, cucumber" data-top>
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/crispy-duck-pancakes.jpg -->
+          <img src="images/crispy-duck-pancakes.jpg" alt="Crispy Duck Pancakes" onerror="this.style.display='none'">
+        </div>
+        <h4>Crispy Duck Pancakes</h4>
+        <p>Half duck, pancakes, hoisin, cucumber</p>
+        <span class="cuisine">Chinese</span>
+        <div class="price">£18.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Japanese" data-name="salmon nigiri (6)" data-price="9.9" data-veg="no" data-text="japanese salmon nigiri (6) fresh scottish salmon on seasoned rice">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/salmon-nigiri.jpg -->
+          <img src="images/salmon-nigiri.jpeg" alt="Salmon Nigiri (6)" onerror="this.style.display='none'">
+        </div>
+        <h4>Salmon Nigiri (6)</h4>
+        <p>Fresh Scottish salmon on seasoned rice</p>
+        <span class="cuisine">Japanese</span>
+        <div class="price">£9.90</div>
+      </article>
+
+      <article class="dish" data-cuisine="Japanese" data-name="tonkotsu ramen" data-price="13.9" data-veg="no" data-text="japanese tonkotsu ramen 12-hour pork broth, chashu, soft egg, noodles" data-top>
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/tonkotsu-ramen.jpg -->
+          <img src="images/tonkotsu-ramen.jpeg" alt="Tonkotsu Ramen" onerror="this.style.display='none'">
+        </div>
+        <h4>Tonkotsu Ramen</h4>
+        <p>12-hour pork broth, chashu, soft egg, noodles</p>
+        <span class="cuisine">Japanese</span>
+        <div class="price">£13.90</div>
+      </article>
+
+      <article class="dish" data-cuisine="Japanese" data-name="veg gyoza (6)" data-price="6.9" data-veg="yes" data-text="japanese veg gyoza (6) pan-fried dumplings with ponzu dip vegetarian vegan">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/veg-gyoza.jpg -->
+          <img src="images/veg-gyoza.jpeg" alt="Veg Gyoza (6)" onerror="this.style.display='none'">
+        </div>
+        <h4>Veg Gyoza (6)<span class="veg-tag">V</span></h4>
+        <p>Pan-fried dumplings with ponzu dip</p>
+        <span class="cuisine">Japanese</span>
+        <div class="price">£6.90</div>
+      </article>
+
+      <article class="dish" data-cuisine="Japanese" data-name="chicken katsu curry" data-price="13.5" data-veg="no" data-text="japanese chicken katsu curry crispy cutlet, mild curry sauce, rice">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/chicken-katsu-curry.jpg -->
+          <img src="images/chicken-katsu-curry.jpeg" alt="Chicken Katsu Curry" onerror="this.style.display='none'">
+        </div>
+        <h4>Chicken Katsu Curry</h4>
+        <p>Crispy cutlet, mild curry sauce, rice</p>
+        <span class="cuisine">Japanese</span>
+        <div class="price">£13.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Thai" data-name="pad thai" data-price="12.5" data-veg="no" data-text="thai pad thai rice noodles, tamarind, peanuts, lime" data-top>
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/pad-thai.jpg -->
+          <img src="images/pad-thai.jpeg" alt="Pad Thai" onerror="this.style.display='none'">
+        </div>
+        <h4>Pad Thai</h4>
+        <p>Rice noodles, tamarind, peanuts, lime</p>
+        <span class="cuisine">Thai</span>
+        <div class="price">£12.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Thai" data-name="green curry" data-price="12.9" data-veg="yes" data-text="thai green curry coconut green curry with aubergine and basil vegetarian vegan">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/green-curry.jpg -->
+          <img src="images/green-curry.jpeg" alt="Green Curry" onerror="this.style.display='none'">
+        </div>
+        <h4>Green Curry<span class="veg-tag">V</span></h4>
+        <p>Coconut green curry with aubergine and basil</p>
+        <span class="cuisine">Thai</span>
+        <div class="price">£12.90</div>
+      </article>
+
+      <article class="dish" data-cuisine="Thai" data-name="tom yum soup" data-price="8.5" data-veg="no" data-text="thai tom yum soup hot and sour soup with prawns and lemongrass">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/tom-yum-soup.jpg -->
+          <img src="images/tom-yum-soup.jpeg" alt="Tom Yum Soup" onerror="this.style.display='none'">
+        </div>
+        <h4>Tom Yum Soup</h4>
+        <p>Hot and sour soup with prawns and lemongrass</p>
+        <span class="cuisine">Thai</span>
+        <div class="price">£8.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Thai" data-name="mango sticky rice" data-price="6.5" data-veg="yes" data-text="thai mango sticky rice warm coconut rice with fresh mango vegetarian vegan">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/mango-sticky-rice.jpg -->
+          <img src="images/mango-sticky-rice.jpeg" alt="Mango Sticky Rice" onerror="this.style.display='none'">
+        </div>
+        <h4>Mango Sticky Rice<span class="veg-tag">V</span></h4>
+        <p>Warm coconut rice with fresh mango</p>
+        <span class="cuisine">Thai</span>
+        <div class="price">£6.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Indian" data-name="butter chicken" data-price="13.5" data-veg="no" data-text="indian butter chicken tandoori chicken in creamy tomato sauce">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/butter-chicken.jpg -->
+          <img src="images/butter-chicken.jpeg" alt="Butter Chicken" onerror="this.style.display='none'">
+        </div>
+        <h4>Butter Chicken</h4>
+        <p>Tandoori chicken in creamy tomato sauce</p>
+        <span class="cuisine">Indian</span>
+        <div class="price">£13.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Indian" data-name="paneer tikka masala" data-price="12.5" data-veg="yes" data-text="indian paneer tikka masala grilled paneer in spiced tomato gravy vegetarian vegan">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/paneer-tikka-masala.jpg -->
+          <img src="images/paneer-tikka-masala.jpeg" alt="Paneer Tikka Masala" onerror="this.style.display='none'">
+        </div>
+        <h4>Paneer Tikka Masala<span class="veg-tag">V</span></h4>
+        <p>Grilled paneer in spiced tomato gravy</p>
+        <span class="cuisine">Indian</span>
+        <div class="price">£12.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Indian" data-name="lamb biryani" data-price="15.5" data-veg="no" data-text="indian lamb biryani slow-cooked basmati rice with spiced lamb" data-top>
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/lamb-biryani.jpg -->
+          <img src="images/lamb-biryani.jpeg" alt="Lamb Biryani" onerror="this.style.display='none'">
+        </div>
+        <h4>Lamb Biryani</h4>
+        <p>Slow-cooked basmati rice with spiced lamb</p>
+        <span class="cuisine">Indian</span>
+        <div class="price">£15.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Indian" data-name="garlic naan" data-price="3.5" data-veg="yes" data-text="indian garlic naan tandoor-baked flatbread vegetarian vegan">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/garlic-naan.jpg -->
+          <img src="images/garlic-naan.jpeg" alt="Garlic Naan" onerror="this.style.display='none'">
+        </div>
+        <h4>Garlic Naan<span class="veg-tag">V</span></h4>
+        <p>Tandoor-baked flatbread</p>
+        <span class="cuisine">Indian</span>
+        <div class="price">£3.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Korean" data-name="bibimbap" data-price="12.9" data-veg="yes" data-text="korean bibimbap rice bowl with vegetables, egg and gochujang vegetarian vegan" data-top>
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/bibimbap.jpg -->
+          <img src="images/bibimbap.jpeg" alt="Bibimbap" onerror="this.style.display='none'">
+        </div>
+        <h4>Bibimbap<span class="veg-tag">V</span></h4>
+        <p>Rice bowl with vegetables, egg and gochujang</p>
+        <span class="cuisine">Korean</span>
+        <div class="price">£12.90</div>
+      </article>
+
+      <article class="dish" data-cuisine="Korean" data-name="korean fried chicken" data-price="11.9" data-veg="no" data-text="korean korean fried chicken double-fried wings in sweet chilli glaze">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/korean-fried-chicken.jpg -->
+          <img src="images/korean-fried-chicken.jpeg" alt="Korean Fried Chicken" onerror="this.style.display='none'">
+        </div>
+        <h4>Korean Fried Chicken</h4>
+        <p>Double-fried wings in sweet chilli glaze</p>
+        <span class="cuisine">Korean</span>
+        <div class="price">£11.90</div>
+      </article>
+
+      <article class="dish" data-cuisine="Korean" data-name="beef bulgogi" data-price="14.5" data-veg="no" data-text="korean beef bulgogi marinated beef, grilled onions, rice">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/beef-bulgogi.jpg -->
+          <img src="images/beef-bulgogi.jpeg" alt="Beef Bulgogi" onerror="this.style.display='none'">
+        </div>
+        <h4>Beef Bulgogi</h4>
+        <p>Marinated beef, grilled onions, rice</p>
+        <span class="cuisine">Korean</span>
+        <div class="price">£14.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Vietnamese" data-name="pho bo" data-price="12.5" data-veg="no" data-text="vietnamese pho bo beef noodle soup with herbs and lime" data-top>
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/pho-bo.jpg -->
+          <img src="images/pho-bo.jpeg"Pho Bo" onerror="this.style.display='none'">
+        </div>
+        <h4>Pho Bo</h4>
+        <p>Beef noodle soup with herbs and lime</p>
+        <span class="cuisine">Vietnamese</span>
+        <div class="price">£12.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Vietnamese" data-name="fresh summer rolls (3)" data-price="6.9" data-veg="no" data-text="vietnamese fresh summer rolls (3) prawn, vermicelli, herbs, peanut dip">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/fresh-summer-rolls.jpg -->
+          <img src="images/fresh-summer-rolls.jpeg" alt="Fresh Summer Rolls (3)" onerror="this.style.display='none'">
+        </div>
+        <h4>Fresh Summer Rolls (3)</h4>
+        <p>Prawn, vermicelli, herbs, peanut dip</p>
+        <span class="cuisine">Vietnamese</span>
+        <div class="price">£6.90</div>
+      </article>
+
+      <article class="dish" data-cuisine="Vietnamese" data-name="banh mi" data-price="8.9" data-veg="no" data-text="vietnamese banh mi baguette with grilled pork, pickles, coriander">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/banh-mi.jpg -->
+          <img src="images/banh-mi.jpg" alt="Banh Mi" onerror="this.style.display='none'">
+        </div>
+        <h4>Banh Mi</h4>
+        <p>Baguette with grilled pork, pickles, coriander</p>
+        <span class="cuisine">Vietnamese</span>
+        <div class="price">£8.90</div>
+      </article>
+
+      <article class="dish" data-cuisine="Drinks" data-name="jasmine tea pot" data-price="3.9" data-veg="yes" data-text="drinks jasmine tea pot fragrant green tea for two vegetarian vegan">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/jasmine-tea-pot.jpg -->
+          <img src="images/jasmine-tea-pot.jpeg" alt="Jasmine Tea Pot" onerror="this.style.display='none'">
+        </div>
+        <h4>Jasmine Tea Pot<span class="veg-tag">V</span></h4>
+        <p>Fragrant green tea for two</p>
+        <span class="cuisine">Drinks</span>
+        <div class="price">£3.90</div>
+      </article>
+
+      <article class="dish" data-cuisine="Drinks" data-name="thai iced tea" data-price="4.5" data-veg="yes" data-text="drinks thai iced tea sweet milk tea over ice vegetarian vegan">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/thai-iced-tea.jpg -->
+          <img src="images/thai-iced-tea.jpeg" alt="Thai Iced Tea" onerror="this.style.display='none'">
+        </div>
+        <h4>Thai Iced Tea<span class="veg-tag">V</span></h4>
+        <p>Sweet milk tea over ice</p>
+        <span class="cuisine">Drinks</span>
+        <div class="price">£4.50</div>
+      </article>
+
+      <article class="dish" data-cuisine="Drinks" data-name="mango lassi" data-price="4.2" data-veg="yes" data-text="drinks mango lassi yoghurt and alphonso mango vegetarian vegan">
+        <div class="plate">
+          <!-- PHOTO: save your picture as images/mango-lassi.jpg -->
+          <img src="images/mango-lassi.jpeg" alt="Mango Lassi" onerror="this.style.display='none'">
+        </div>
+        <h4>Mango Lassi<span class="veg-tag">V</span></h4>
+        <p>Yoghurt and Alphonso mango</p>
+        <span class="cuisine">Drinks</span>
+        <div class="price">£4.20</div>
+      </article>
+
+      </div>
+
+      <p id="no-results" hidden>No dishes match. Clear the search or try another cuisine.</p>
+      <button class="button" id="more-button" type="button">View more</button>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="section" id="book">
+    <h2>Book your table</h2>
+    <form class="booking-form" id="booking-form" novalidate>
+      <div>
+        <label for="name">Name</label>
+        <input id="name" type="text" autocomplete="name">
+        <p class="error" id="name-error"></p>
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input id="date" type="date">
+        <p class="error" id="date-error"></p>
+      </div>
+      <div>
+        <label for="time">Time</label>
+        <select id="time">
+          <option value="">Choose a time</option>
+          <option>12:00</option>
+          <option>13:30</option>
+          <option>18:00</option>
+          <option>19:30</option>
+          <option>21:00</option>
+        </select>
+        <p class="error" id="time-error"></p>
+      </div>
+      <div>
+        <label for="guests">Guests</label>
+        <select id="guests">
+          <option>1</option><option selected>2</option><option>3</option>
+          <option>4</option><option>5</option><option>6</option>
+        </select>
+      </div>
+      <button class="button" type="submit">Request table</button>
+      <div class="success" id="success-message" role="status" hidden></div>
+    </form>
+  </section>
+
+  <!-- Find us -->
+  <section class="section" id="visit">
+    <h2>Find us</h2>
+    <p>TasteLondon, E1W 1UN. welcome. Please tell us about any allergies before ordering.</p>
+  </section>
+
+  <footer>&copy; 2026 TasteLondon. Prices include VAT.</footer>
+
+  <script src="js/main.js"></script>
+</body>
 </html>

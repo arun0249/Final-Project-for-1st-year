@@ -1,0 +1,273 @@
+/* TasteLondon - main styles */
+
+/* ---------- Colours and basics ---------- */
+:root {
+  --bg: #0b1a16;        /* page background (dark green) */
+  --card: #12271f;      /* inputs and boxes */
+  --band: #174236;      /* menu section background */
+  --text: #f1efe8;
+  --muted: #a9b8b0;
+  --accent: #f0a030;    /* amber */
+  --line: #27403a;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+h1, h2, h3, h4, .logo { font-family: Georgia, "Times New Roman", serif; }
+h2 { font-size: 2.2rem; margin: 0 0 1rem; }
+
+/* ---------- Top bar (logo + menu button) ---------- */
+.top-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.5rem 5vw;
+  z-index: 5;
+}
+
+.logo {
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text);
+  text-decoration: none;
+}
+.logo small {
+  display: block;
+  margin-top: .4rem;
+  font: 600 .65rem "Segoe UI", Arial, sans-serif;
+  letter-spacing: .3em;
+  color: var(--accent);
+}
+
+#menu-button, #close-button {
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-size: 1.1rem;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+#menu-button { display: flex; gap: .8rem; align-items: center; }
+#menu-button span {
+  width: 36px; height: 12px;
+  border-top: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+}
+
+/* ---------- Full screen navigation ---------- */
+.main-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(7, 16, 13, .97);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  z-index: 9;
+}
+.main-nav[hidden] { display: none; }
+.main-nav a {
+  font: 700 3rem Georgia, serif;
+  color: var(--text);
+  text-decoration: none;
+}
+.main-nav a:hover { color: var(--accent); }
+#close-button { position: absolute; top: 1.5rem; right: 5vw; }
+
+/* ---------- Hero (first screen) ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  padding: 9rem 5vw 3rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 55%, #16322a 0, #0b1a16 70%);
+}
+.hero-pan {
+  position: absolute;
+  left: 50%; top: 54%;
+  width: min(120vw, 760px);
+  transform: translate(-50%, -50%);
+}
+.hero > *:not(.hero-pan) { position: relative; }   /* keep text above the picture */
+
+.hero h1 { margin: 0; font: 300 5rem/1 "Segoe UI", Arial, sans-serif; }
+.hero h1 strong { display: block; font-weight: 800; }
+
+.hero-text { max-width: 34ch; justify-self: end; margin: 0; font-size: 1.25rem; }
+
+.opening-hours { grid-column: 1 / -1; text-align: center; align-self: end; }
+.opening-hours p { margin: 0 0 1rem; letter-spacing: .06em; }
+.opening-hours strong { display: block; font-size: 1.3rem; }
+
+.hero-buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: .9rem 2rem;
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.button:hover { background: var(--text); color: var(--bg); }
+
+.text-link { color: var(--text); font-size: 1.1rem; text-decoration: none; }
+.text-link:hover { color: var(--accent); }
+
+/* ---------- Normal sections ---------- */
+.section { max-width: 1000px; margin: auto; padding: 4rem 5vw; }
+
+/* ---------- Menu ---------- */
+.menu-section { background: var(--band); padding: 4rem 5vw; }
+.menu-inner { max-width: 1100px; margin: auto; text-align: center; }
+.menu-intro { max-width: 55ch; margin: 0 auto 1.2rem; color: #bcd3c9; }
+
+input, select, textarea {
+  padding: .6rem .8rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.search-box { display: flex; gap: .5rem; max-width: 620px; margin: 0 auto; }
+.search-box input { flex: 1; }
+.search-box button {
+  padding: 0 1.1rem;
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: center;
+  align-items: center;
+  margin: 1.2rem 0;
+}
+.filter-button {
+  padding: .4rem .9rem;
+  border: 1px solid #8fb3a3;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.filter-button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1205;
+}
+
+#result-count { color: #bcd3c9; }
+#no-results { padding: 2rem; border: 1px dashed var(--muted); }
+
+/* grid of dishes */
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem 2rem;
+  margin: 2rem 0;
+}
+.dish { display: flex; flex-direction: column; align-items: center; }
+.dish[hidden] { display: none; }
+
+/* round plate with the photo inside */
+.plate {
+  position: relative;
+  width: 210px; height: 210px;
+  margin-bottom: 1.2rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f2f1f4;
+  box-shadow: 8px 12px 18px rgba(0, 0, 0, .35);
+}
+.plate::before {                      /* shows only if the photo is missing */
+  content: "Add photo";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #7d8a85;
+}
+.plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.dish h4 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.dish p { max-width: 30ch; margin: 0 0 .6rem; color: #a9c4b8; }
+.cuisine {
+  margin-bottom: .5rem;
+  padding: 0 .6rem;
+  border: 1px solid #5d8a78;
+  border-radius: 99px;
+  font-size: .8rem;
+  color: #bcd3c9;
+}
+.veg-tag {
+  margin-left: .4rem;
+  padding: 0 .4rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font: .75rem "Segoe UI", Arial, sans-serif;
+  color: var(--accent);
+}
+.price { font-size: 1.6rem; font-weight: 300; }
+
+/* ---------- Booking form ---------- */
+.booking-form { display: grid; gap: 1rem; max-width: 520px; }
+.booking-form label { display: block; margin-bottom: .2rem; font-weight: 600; }
+.booking-form input, .booking-form select { width: 100%; }
+.error { min-height: 1.2em; margin: .2rem 0 0; font-size: .9rem; color: #ff8a80; }
+.success { padding: 1rem; background: var(--card); border-left: 4px solid var(--accent); }
+
+/* ---------- Footer ---------- */
+footer { padding: 2rem 5vw; border-top: 1px solid var(--line); text-align: center; color: var(--muted); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 8rem; }
+  .hero h1 { font-size: 3rem; }
+  .hero-text { justify-self: start; margin-top: 1.5rem; }
+  .main-nav a { font-size: 2.2rem; }
+}
